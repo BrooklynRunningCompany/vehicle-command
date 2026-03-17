@@ -460,7 +460,9 @@ func (p *Proxy) loadVehicleAndCommandFromRequest(ctx context.Context, acct *acco
 
 	commandToExecuteFunc, err := extractCommandAction(ctx, req, command)
 	if err != nil {
-		writeJSONError(w, http.StatusBadRequest, err)
+		if err != ErrCommandUseRESTAPI {
+			writeJSONError(w, http.StatusBadRequest, err)
+		}
 		return nil, nil, err
 	}
 
@@ -479,6 +481,7 @@ func extractCommandAction(ctx context.Context, req *http.Request, command string
 	if err != nil {
 		return nil, &inet.HTTPError{Code: http.StatusBadRequest, Message: "could not read request body"}
 	}
+	req.Body = io.NopCloser(bytes.NewReader(body))
 	if len(body) > 0 {
 		if err := json.Unmarshal(body, &params); err != nil {
 			return nil, &inet.HTTPError{Code: http.StatusBadRequest, Message: "error occurred while parsing request parameters"}

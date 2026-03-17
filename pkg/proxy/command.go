@@ -508,6 +508,29 @@ func ExtractCommandAction(ctx context.Context, command string, params RequestPar
 	// end-to-end authentication.
 	case "navigation_request":
 		return nil, ErrCommandUseRESTAPI
+	case "navigation_gps_request":
+		return nil, ErrCommandUseRESTAPI
+	case "navigation_sc_request":
+		return nil, ErrCommandUseRESTAPI
+	case "navigation_waypoints_request":
+		return nil, ErrCommandUseRESTAPI
+	case "remote_steering_wheel_heat_level_request":
+		return nil, ErrCommandUseRESTAPI
+	case "remote_auto_steering_wheel_heat_climate_request":
+		return nil, ErrCommandUseRESTAPI
+	case "sun_roof_control":
+		state, err := params.getString("state", true)
+		if err != nil {
+			return nil, err
+		}
+		switch state {
+		case "vent":
+			return func(v *vehicle.Vehicle) error { return v.VentSunroof(ctx) }, nil
+		case "close":
+			return func(v *vehicle.Vehicle) error { return v.CloseSunroof(ctx) }, nil
+		default:
+			return nil, errors.New("state must be 'vent' or 'close'")
+		}
 	case "window_control":
 		// Latitude and longitude are not required for vehicles that support this protocol.
 		cmd, err := params.getString("command", true)

@@ -64,6 +64,36 @@ func (v *Vehicle) ChangeSunroofState(ctx context.Context, sunroofLevel int32) er
 		})
 }
 
+func (v *Vehicle) VentSunroof(ctx context.Context) error {
+	return v.executeCarServerAction(ctx,
+		&carserver.Action_VehicleAction{
+			VehicleAction: &carserver.VehicleAction{
+				VehicleActionMsg: &carserver.VehicleAction_VehicleControlSunroofOpenCloseAction{
+					VehicleControlSunroofOpenCloseAction: &carserver.VehicleControlSunroofOpenCloseAction{
+						Action: &carserver.VehicleControlSunroofOpenCloseAction_Vent{
+							Vent: &carserver.Void{},
+						},
+					},
+				},
+			},
+		})
+}
+
+func (v *Vehicle) CloseSunroof(ctx context.Context) error {
+	return v.executeCarServerAction(ctx,
+		&carserver.Action_VehicleAction{
+			VehicleAction: &carserver.VehicleAction{
+				VehicleActionMsg: &carserver.VehicleAction_VehicleControlSunroofOpenCloseAction{
+					VehicleControlSunroofOpenCloseAction: &carserver.VehicleControlSunroofOpenCloseAction{
+						Action: &carserver.VehicleControlSunroofOpenCloseAction_Close{
+							Close: &carserver.Void{},
+						},
+					},
+				},
+			},
+		})
+}
+
 func (v *Vehicle) CloseWindows(ctx context.Context) error {
 	return v.executeCarServerAction(ctx,
 		&carserver.Action_VehicleAction{
